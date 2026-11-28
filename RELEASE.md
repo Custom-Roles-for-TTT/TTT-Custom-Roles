@@ -1,6 +1,8 @@
 # Release Notes
 
 ## 2.5.9 (Beta)
+**Released: November 28th, 2026**
+
 ### Additions
 - Added `ttt_traitors_shop_sync_default` and `ttt_detectives_shop_sync_default` convars which, if enabled, sync all Special Traitor/Special Detective role shops with those of the Traitor/Detective, unless specifically excluded by setting `ttt_*_shop_sync` to 0 for a role
 
