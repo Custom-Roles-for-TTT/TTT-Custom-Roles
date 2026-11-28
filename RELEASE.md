@@ -1,5 +1,16 @@
 # Release Notes
 
+## 2.5.9 (Beta)
+**Released: November 28th, 2026**
+
+### Additions
+- Added `ttt_traitors_shop_sync_default` and `ttt_detectives_shop_sync_default` convars which, if enabled, sync all Special Traitor/Special Detective role shops with those of the Traitor/Detective, unless specifically excluded by setting `ttt_*_shop_sync` to 0 for a role
+
+### Changes
+- **BREAKING CHANGE** Changed `ttt_*_shop_sync` convars to default to `-1` (which allows `ttt_traitors_shop_sync_default` and `ttt_detectives_shop_sync_default` to work)
+- Changed Vindicator to deactivate if their target becomes a jester while they are respawning
+- Changed Vindicator to deactivate if their target becomes any jester rather than specifically a Guesser
+
 ## 2.5.8 (Beta)
 **Released: November 14th, 2026**
 
