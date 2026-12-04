@@ -135,14 +135,14 @@ local function Zombie_TTTCheckForWin()
     end
 end
 
-local function Zombie_TTTPrintResultMessage(type)
+AddHook("TTTPrintResultMessage", "Zombie_TTTPrintResultMessage", function(type)
     if type == WIN_ZOMBIE then
         local plural = ROLE_STRINGS_PLURAL[ROLE_ZOMBIE]
         LANG.Msg("win_zombies", { role = plural })
         ServerLog("Result: " .. plural .. " win.\n")
         return true
     end
-end
+end)
 
 -----------
 -- KARMA --
@@ -408,6 +408,5 @@ ROLE_REGISTERED_HOOKS[ROLE_ZOMBIE] = {
     ["TTTCupidShouldLoverSurvive"] = Zombie_TTTCupidShouldLoverSurvive,
     ["TTTKarmaShouldGivePenalty"] = Zombie_TTTKarmaShouldGivePenalty,
     ["TTTPlayerAliveThink"] = Zombie_TTTPlayerAliveThink,
-    ["TTTPrintResultMessage"] = Zombie_TTTPrintResultMessage,
     ["TTTStopPlayerRespawning"] = Zombie_TTTStopPlayerRespawning
 }

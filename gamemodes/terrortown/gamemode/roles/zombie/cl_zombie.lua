@@ -195,27 +195,27 @@ end
 -- WIN CHECKS --
 ----------------
 
-local function Zombie_TTTScoringWinTitle(wintype, wintitles, title, secondary_win_role)
+AddHook("TTTScoringWinTitle", "Zombie_TTTScoringWinTitle", function(wintype, wintitles, title, secondary_win_role)
     if wintype == WIN_ZOMBIE then
         return { txt = "hilite_win_role_plural", params = { role = string.upper(ROLE_STRINGS_PLURAL[ROLE_ZOMBIE]) }, c = ROLE_COLORS[ROLE_ZOMBIE] }
     end
-end
+end)
 
 ------------
 -- EVENTS --
 ------------
 
-local function Zombie_TTTEventFinishText(e)
+AddHook("TTTEventFinishText", "Zombie_TTTEventFinishText", function(e)
     if e.win == WIN_ZOMBIE then
         return LANG.GetParamTranslation("ev_win_zombie", { role = string.lower(ROLE_STRINGS[ROLE_ZOMBIE]) })
     end
-end
+end)
 
-local function Zombie_TTTEventFinishIconText(e, win_string, role_string)
+AddHook("TTTEventFinishIconText", "Zombie_TTTEventFinishIconText", function(e, win_string, role_string)
     if e.win == WIN_ZOMBIE then
         return win_string, ROLE_STRINGS_PLURAL[ROLE_ZOMBIE]
     end
-end
+end)
 
 ------------------
 -- HIGHLIGHTING --
@@ -372,12 +372,9 @@ end)
 
 ROLE_REGISTERED_HOOKS[ROLE_ZOMBIE] = {
     ["Think"] = Zombie_Highlight_Think,
-    ["TTTEventFinishIconText"] = Zombie_TTTEventFinishIconText,
-    ["TTTEventFinishText"] = Zombie_TTTEventFinishText,
     ["TTTRolePopupParams"] = Zombie_TTTRolePopupParams,
     ["TTTScoreboardPlayerRole"] = Zombie_TTTScoreboardPlayerRole,
     ["TTTScoringSummaryRender"] = Zombie_TTTScoringSummaryRender,
-    ["TTTScoringWinTitle"] = Zombie_TTTScoringWinTitle,
     ["TTTTargetIDPlayerRing"] = Zombie_TTTTargetIDPlayerRing,
     ["TTTTargetIDPlayerRoleIcon"] = Zombie_TTTTargetIDPlayerRoleIcon,
     ["TTTTargetIDPlayerTargetIcon"] = Zombie_TTTTargetIDPlayerTargetIcon,
