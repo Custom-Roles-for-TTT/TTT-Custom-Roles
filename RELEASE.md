@@ -11,6 +11,9 @@
 - Changed Vindicator to deactivate if their target becomes a jester while they are respawning
 - Changed Vindicator to deactivate if their target becomes any jester rather than specifically a Guesser
 
+### Fixes
+- Fixed Mad Scientist not being able to win the round if they killed everyone else without creating any zombies
+
 ## 2.5.8 (Beta)
 **Released: November 14th, 2026**
 
