@@ -6,6 +6,9 @@
 ### Additions
 - Added Cannibal Eat and Cannibal Poop sounds to the traitor Radio
 
+### Fixes
+- Fixed respawning Vindicator not blocking the round from ending
+
 ## 2.5.9 (Beta)
 **Released: November 28th, 2026**
 
