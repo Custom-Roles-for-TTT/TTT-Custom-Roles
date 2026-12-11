@@ -8,6 +8,7 @@
 
 ### Fixes
 - Fixed respawning Vindicator not blocking the round from ending
+- Fixed players eaten by the Cannibal being healed when they were released
 
 ## 2.5.9 (Beta)
 **Released: November 28th, 2026**
