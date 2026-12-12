@@ -5,6 +5,7 @@
 
 ### Additions
 - Added Cannibal Eat and Cannibal Poop sounds to the traitor Radio
+- Added convars to control whether jesters, monsters, and independents can ping ragdolls to walls separate from innocents
 
 ### Fixes
 - Fixed respawning Vindicator not blocking the round from ending
