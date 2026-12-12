@@ -10,6 +10,7 @@
 ### Fixes
 - Fixed respawning Vindicator not blocking the round from ending
 - Fixed players eaten by the Cannibal being healed when they were released
+- Fixed C4 being visible and quick-defusable by traitors even when it was placed by another team
 
 ### Developer
 - Added new `TTTPlayerWasPushed` hook to detect when a player was pushed by the crowbar

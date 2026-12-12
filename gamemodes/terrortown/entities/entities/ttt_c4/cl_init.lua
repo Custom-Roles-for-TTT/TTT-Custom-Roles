@@ -399,7 +399,8 @@ local function ShowC4Disarm(bomb)
     ddesc:SetFont("DermaDefaultBold")
     ddesc:SetSize(256, desc_h)
     ddesc:SetWrap(true)
-    if client:IsTraitorTeam() then
+    -- If this was placed by a traitor and this player is a traitor then they get the easy defuse
+    if client:IsTraitorTeam() and IsPlayer(bomb:GetOwner()) and bomb:GetOwner():IsTraitorTeam() then
         ddesc:SetText(PT("c4_disarm_t", { traitor = ROLE_STRINGS_EXT[ROLE_TRAITOR], innocent = ROLE_STRINGS_PLURAL[ROLE_INNOCENT] }))
     elseif client == bomb:GetOwner() then
         ddesc:SetText(T("c4_disarm_owned"))
