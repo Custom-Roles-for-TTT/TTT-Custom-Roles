@@ -1,7 +1,7 @@
 # Release Notes
 
 ## 2.5.10 (Beta)
-**Released:**
+**Released: December 12th, 2026**
 
 ### Additions
 - Added Cannibal Eat and Cannibal Poop sounds to the traitor Radio
