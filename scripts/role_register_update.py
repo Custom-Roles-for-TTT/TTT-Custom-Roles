@@ -8,6 +8,7 @@ rootdir = input("Path to roles folder: ")
 pattern = re.compile(r"(?:hook\.Add|AddHook)\(\"(.+)\", \"(.+)\", function\((.*)\)", flags=re.MULTILINE)
 named_pattern = re.compile(r"(?:hook\.Add|AddHook)\(\"(.+)\", \"(.+)\", (?!function)(.*)\)", flags=re.MULTILINE)
 space_pattern = re.compile(r" *")
+scope_pattern = re.compile(r"^(else)?if (CLIENT|SERVER) then")
 substitution = "local function \\2(\\3)"
 
 def file_output(fileHandle, line, newline = False):
@@ -186,7 +187,7 @@ for subdir, dirs, files in os.walk(rootdir):
                         if space_match:
                             scopeSpaces = space_match.group()
                     # And we're ending the scope, print out the hooks that belong to it
-                    if line == "end\n" or line == "end":
+                    if line == "end\n" or line == "end" or line.startswith("else"):
                         hooksToAdd = len(hooks)
                         lastLine = write_hooks(file, isRole, hooks, lastLine, None, False, scopeSpaces)
                         if hooksToAdd > 0:
@@ -222,7 +223,7 @@ for subdir, dirs, files in os.walk(rootdir):
                     line = "!PLACEHOLDER!\n"
                 else:
                     # Keep track of the context scope
-                    if line.startswith("if SERVER then") or line.startswith("if CLIENT then"):
+                    if scope_pattern.match(line):
                         inScope = True
                         hasScope = True
                         if len(hooks) > 0:

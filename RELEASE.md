@@ -1,5 +1,20 @@
 # Release Notes
 
+## 2.5.10 (Beta)
+**Released: December 12th, 2026**
+
+### Additions
+- Added Cannibal Eat and Cannibal Poop sounds to the traitor Radio
+- Added convars to control whether jesters, monsters, and independents can ping ragdolls to walls separate from innocents
+
+### Fixes
+- Fixed respawning Vindicator not blocking the round from ending
+- Fixed players eaten by the Cannibal being healed when they were released
+- Fixed C4 being visible and quick-defusable by traitors even when it was placed by another team
+
+### Developer
+- Added new `TTTPlayerWasPushed` hook to detect when a player was pushed by the crowbar
+
 ## 2.5.9 (Beta)
 **Released: November 28th, 2026**
 

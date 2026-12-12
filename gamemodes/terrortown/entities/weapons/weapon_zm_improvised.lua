@@ -241,6 +241,7 @@ function SWEP:SecondaryAttack()
             owner:SetAnimation(PLAYER_ATTACK1)
 
             ply.was_pushed = { att = owner, t = CurTime(), wep = self:GetClass() } --, infl=self}
+            hook.Call("TTTPlayerWasPushed", nil, ply, owner, pushvel)
         end
 
         self:EmitSound(sound_single)

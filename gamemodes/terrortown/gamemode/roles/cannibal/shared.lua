@@ -102,3 +102,39 @@ AddHook("TTTUpdateRoleState", "Cannibal_TTTUpdateRoleState", function()
     INDEPENDENT_ROLES[ROLE_CANNIBAL] = is_independent
     JESTER_ROLES[ROLE_CANNIBAL] = not is_independent
 end)
+
+AddHook("TTTPrepareRound", "Cannibal_Shared_TTTPrepareRound", function()
+    if not util.CanRoleSpawn(ROLE_CANNIBAL) then return end
+
+    -- Add radio sounds
+    if not TRADIO.Sounds.caneat then
+        TRADIO.AddNewSound("caneat", {
+            name = "radio_can_eat",
+            name_params = { cannibal = ROLE_STRINGS[ROLE_CANNIBAL] },
+            sound = {
+                Sound("cannibal/eat1.wav"),
+                Sound("cannibal/eat2.wav"),
+                Sound("cannibal/eat3.wav")
+            }
+        })
+    end
+
+    -- Only show the poop sounds if digestion, poop, and poop sound are all enabled
+    if not TRADIO.Sounds.canpoop and
+            cvars.Bool("ttt_cannibal_digestion") and
+            cvars.Bool("ttt_cannibal_digestion_poop") and
+            cvars.Bool("ttt_cannibal_digestion_poop_sound") then
+        TRADIO.AddNewSound("canpoop", {
+            name = "radio_can_poop",
+            name_params = { cannibal = ROLE_STRINGS[ROLE_CANNIBAL] },
+            sound = {
+                Sound("cannibal/poop1.wav"),
+                Sound("cannibal/poop2.wav"),
+                Sound("cannibal/poop3.wav"),
+                Sound("cannibal/poop4.wav"),
+                Sound("cannibal/poop5.wav"),
+                Sound("cannibal/poop6.wav")
+            }
+        })
+    end
+end)

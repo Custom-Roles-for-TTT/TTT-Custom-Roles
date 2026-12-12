@@ -33,6 +33,9 @@ local function ReleaseEatenPlayers(ply, message)
     local cannibalSID64 = ply:SteamID64()
     for _, v in PlayerIterator() do
         if v.TTTCannibalEaten and v.TTTCannibalEaten == cannibalSID64 then
+            local hp = v:Health()
+            local maxhealth = v:GetMaxHealth()
+
             -- Set this to prevent the player from getting their loadout back
             v.Resurrecting = true
             v:ClearProperty("TTTCannibalEaten")
@@ -46,6 +49,9 @@ local function ReleaseEatenPlayers(ply, message)
                 v.hat:SetNoDraw(false)
             end
             v:Spawn()
+            v:SetHealth(hp)
+            v:SetMaxHealth(maxhealth)
+
             if v.TTTCannibalEquipment then
                 v.equipment_items = v.TTTCannibalEquipment
                 v:SendEquipment()
