@@ -10,6 +10,9 @@
 - Fixed respawning Vindicator not blocking the round from ending
 - Fixed players eaten by the Cannibal being healed when they were released
 
+### Developer
+- Added new `TTTPlayerWasPushed` hook to detect when a player was pushed by the crowbar
+
 ## 2.5.9 (Beta)
 **Released: November 28th, 2026**
 
