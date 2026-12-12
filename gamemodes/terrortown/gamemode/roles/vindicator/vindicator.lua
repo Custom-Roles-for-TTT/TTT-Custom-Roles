@@ -357,19 +357,29 @@ end
 local function HandleVindicatorWinBlock(win_type)
     if win_type == WIN_NONE then return win_type end
 
-    if not INDEPENDENT_ROLES[ROLE_VINDICATOR] then return win_type end
+    local vindicator
+    for _, ply in PlayerIterator() do
+        if ply:IsVindicator() then
+            vindicator = ply
+            break
+        end
+    end
 
-    local vindicator = player.GetLivingRole(ROLE_VINDICATOR)
     if not IsPlayer(vindicator) then return win_type end
+    -- If we have a vindicator but they are dead and not respawning then don't block the win
+    if not vindicator:Alive() and not vindicator:IsRespawning() then return win_type end
 
     local sid64 = vindicator:GetNWString("VindicatorTarget", "")
     local target = player.GetBySteamID64(sid64)
+
+    -- If the vindicator's target is dead they cannot win so don't block the win
     if not IsPlayer(target) or not target:Alive() then return win_type end
 
     -- If the vindicator is paired with their target and they would win together, let that happen
     local lover = vindicator:GetNWString("TTTCupidLover", "")
     if win_type == WIN_CUPID and #lover > 0 and lover == sid64 then return win_type end
 
+    -- Otherwise, block the win and give them a chance
     return WIN_NONE
 end
 

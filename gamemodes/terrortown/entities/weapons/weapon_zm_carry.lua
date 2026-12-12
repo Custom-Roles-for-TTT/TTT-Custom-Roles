@@ -63,7 +63,10 @@ local allow_rag  = CreateConVar("ttt_ragdoll_carrying", "1")
 local prop_force = CreateConVar("ttt_prop_carrying_force", "60000")
 local no_throw   = CreateConVar("ttt_no_prop_throwing", "0")
 local pin_rag    = CreateConVar("ttt_ragdoll_pinning", "1")
-local pin_rag_inno = CreateConVar("ttt_ragdoll_pinning_innocents", "0")
+local pin_rag_inno = CreateConVar("ttt_ragdoll_pinning_innocents", "0", FCVAR_NONE, "Whether innocents can pin ragdolls", 0, 1)
+local pin_rag_jes = CreateConVar("ttt_ragdoll_pinning_jesters", "-1", FCVAR_NONE, "Whether jesters can pin ragdolls. When set to -1, follows \"ttt_ragdoll_pinning_innocents\"", -1, 1)
+local pin_rag_mon = CreateConVar("ttt_ragdoll_pinning_monsters", "-1", FCVAR_NONE, "Whether monsters can pin ragdolls. When set to -1, follows \"ttt_ragdoll_pinning_innocents\"", -1, 1)
+local pin_rag_indep = CreateConVar("ttt_ragdoll_pinning_independents", "-1", FCVAR_NONE, "Whether independents can pin ragdolls. When set to -1, follows \"ttt_ragdoll_pinning_innocents\"", -1, 1)
 
 -- Allowing weapon pickups can allow players to cause a crash in the physics
 -- system (ie. not fixable). Tuning the range seems to make this more
@@ -463,13 +466,23 @@ local function RagdollPinnedTakeDamage(rag, dmginfo)
     rag.is_pinned = false
 end
 
+function SWEP:CanPin(ply)
+    return self.dt.can_rag_pin and (
+            ply:IsTraitorTeam() or
+            (self.dt.can_rag_pin_inno and ply:IsInnocentTeam()) or
+            (self.dt.can_rag_pin_jes and ply:IsJesterTeam()) or
+            (self.dt.can_rag_pin_mon and ply:IsMonsterTeam()) or
+            (self.dt.can_rag_pin_indep and ply:IsIndependentTeam())
+        )
+end
+
 function SWEP:PinRagdoll()
     if not pin_rag:GetBool() then return end
 
     local ply = self:GetOwner()
     if not IsPlayer(ply) then return end
 
-    if (not ply:IsTraitorTeam()) and (not pin_rag_inno:GetBool()) then return end
+    if not self:CanPin(ply) then return end
 
     local rag = self.EntHolding
     local tr = util.TraceLine({start  = ply:EyePos(),
@@ -518,6 +531,9 @@ function SWEP:SetupDataTables()
     -- globalvar, probably cheaper
     self:DTVar("Bool", 0, "can_rag_pin")
     self:DTVar("Bool", 1, "can_rag_pin_inno")
+    self:DTVar("Bool", 2, "can_rag_pin_jes")
+    self:DTVar("Bool", 3, "can_rag_pin_mon")
+    self:DTVar("Bool", 4, "can_rag_pin_indep")
 
     -- client actually has no idea what we're holding, and almost never needs to
     -- know
@@ -529,6 +545,10 @@ if SERVER then
     function SWEP:Initialize()
         self.dt.can_rag_pin = pin_rag:GetBool()
         self.dt.can_rag_pin_inno = pin_rag_inno:GetBool()
+        -- If these are at -1, default to the "inno" convar for backwards compatibility
+        self.dt.can_rag_pin_jes = (pin_rag_jes:GetInt() == -1 and pin_rag_inno:GetBool()) or pin_rag_jes:GetBool()
+        self.dt.can_rag_pin_mon = (pin_rag_mon:GetInt() == -1 and pin_rag_inno:GetBool()) or pin_rag_mon:GetBool()
+        self.dt.can_rag_pin_indep = (pin_rag_indep:GetInt() == -1 and pin_rag_inno:GetBool()) or pin_rag_indep:GetBool()
         self.dt.carried_rag = nil
 
         return self.BaseClass.Initialize(self)
@@ -566,7 +586,7 @@ if CLIENT then
         if self.dt.can_rag_pin and IsValid(self.dt.carried_rag) then
             local client = LocalPlayer()
 
-            if not client:IsSpec() and (self.dt.can_rag_pin_inno or client:IsTraitorTeam()) then
+            if not client:IsSpec() and self:CanPin(client) then
                 local tr = util.TraceLine({start  = client:EyePos(),
                 endpos = client:EyePos() + (client:GetAimVector() * PIN_RAG_RANGE),
                 filter = {client, self, self.dt.carried_rag},

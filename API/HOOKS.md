@@ -623,6 +623,15 @@ Called after a player uses a health station. Added `should_reduce` parameter whi
 - *healed* - The amount the player's health changed
 - *should_reduce* - Whether the player's max health was reduced instead of their health being increased *(Added in 1.5.7)*
 
+### TTTPlayerWasPushed(ply, pusher, pushvel)
+Called after a player is pushed by another player.\
+*Realm:* Server\
+*Added in:* 2.5.10\
+*Parameters:*
+- *ply* - The player who was pushed
+- *pusher* - The player who pushed them
+- *pushvel* - The velocity of the push
+
 ### TTTPrintResultMessage(type)
 Called before the round win results message is printed to the top-right corner of the screen. Can be used to print a replacement message for custom win types that this would not normally handle.\
 *Realm:* Server\

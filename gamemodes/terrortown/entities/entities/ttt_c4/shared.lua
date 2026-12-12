@@ -388,7 +388,7 @@ end
 -- Timer configuration handling
 
 if SERVER then
-    -- Inform traitors about us
+    -- Inform team members that can see C4 about us
     function ENT:SendWarn(armed)
         net.Start("TTT_C4Warn")
         net.WriteUInt(self:EntIndex(), 16)
@@ -397,7 +397,7 @@ if SERVER then
             net.WriteVector(self:GetPos())
             net.WriteFloat(self:GetExplodeTime())
         end
-        net.Send(GetPlayerFilter(function(p) return p:CanSeeC4() and p:IsTerror() end))
+        net.Send(GetPlayerFilter(function(p) return p:CanSeeC4() and p:IsTerror() and p:IsSameTeam(self:GetOwner()) end))
     end
 
     function ENT:OnRemove()
@@ -545,7 +545,7 @@ if SERVER then
                 return
             end
 
-            local result = ply:HasWeapon("weapon_ttt_defuser") or bomb.SafeWires[wire] or ply:IsTraitorTeam() or ply == owner
+            local result = ply:HasWeapon("weapon_ttt_defuser") or bomb.SafeWires[wire] or (ply:IsTraitorTeam() and owner:IsTraitorTeam()) or ply == owner
             result = SendDisarmResult(ply, bomb, result)
             if result then
                 LANG.Msg(ply, "c4_disarmed")

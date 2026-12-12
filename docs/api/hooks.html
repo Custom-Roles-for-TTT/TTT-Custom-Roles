@@ -942,6 +942,19 @@
             <li><em>should_reduce</em> - Whether the player's max health was reduced instead of their health being increased <em>(Added in 1.5.7)</em></li>
         </ul>
 
+        <h3><a id="tttplayerwaspushedply-pusher-pushvel" href="#tttplayerwaspushedply-pusher-pushvel">TTTPlayerWasPushed(ply, pusher, pushvel)</a></h3>
+        <p>
+            Called after a player is pushed by another player.<br>
+            <em>Realm:</em> Server<br>
+            <em>Added in:</em> 2.5.10<br>
+            <em>Parameters:</em>
+        </p>
+        <ul>
+            <li><em>ply</em> - The player who was pushed</li>
+            <li><em>pusher</em> - The player who pushed them</li>
+            <li><em>pushvel</em> - The velocity of the push</li>
+        </ul>
+
         <h3><a id="tttprintresultmessagetype" href="#tttprintresultmessagetype">TTTPrintResultMessage(type)</a></h3>
         <p>
             Called before the round win results message is printed to the top-right corner of the screen. Can be used to print a replacement message for custom win types that this would not normally handle.<br>

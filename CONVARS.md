@@ -1390,6 +1390,11 @@ ttt_weapon_transfer_ownership                  0       // Whether the ownership 
 ttt_damage_own_healthstation                   0       // Whether the player who places a health station can damage it
 ttt_damage_own_bombstation                     0       // Whether the player who places a bomb station can damage it
 ttt_bombstation_explode_on_destroy             1       // Whether a bomb station explodes when it is destroyed
+ttt_ragdoll_pinning                            1       // Whether players can pin ragdolls to walls
+ttt_ragdoll_pinning_innocents                  0       // Whether innocents can pin ragdolls to walls
+ttt_ragdoll_pinning_jesters                    -1      // Whether jesters can pin ragdolls to walls. When set to -1, follows "ttt_ragdoll_pinning_innocents"
+ttt_ragdoll_pinning_monsters                   -1      // Whether monsters can pin ragdolls to walls. When set to -1, follows "ttt_ragdoll_pinning_innocents"
+ttt_ragdoll_pinning_independents               -1      // Whether independents can pin ragdolls to walls. When set to -1, follows "ttt_ragdoll_pinning_innocents"
 ```
 
 Thanks to [KarlOfDuty](https://github.com/KarlOfDuty) for their original version of this document, [here](https://github.com/KarlOfDuty/TTT-Custom-Roles/blob/patch-1/README.md).

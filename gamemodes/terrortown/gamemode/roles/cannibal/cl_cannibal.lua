@@ -21,6 +21,10 @@ AddHook("Initialize", "Cannibal_Translations_Initialize", function()
     -- Events
     LANG.AddToLanguage("english", "ev_cannibaleat", "{victim} was eaten by {source}")
 
+    -- Radio
+    LANG.AddToLanguage("english", "radio_can_eat", "{cannibal} Eat")
+    LANG.AddToLanguage("english", "radio_can_poop", "{cannibal} Poop")
+
     -- Win conditions
     LANG.AddToLanguage("english", "win_cannibal", "The {role} is finally satiated!")
     LANG.AddToLanguage("english", "ev_win_cannibal", "The gluttonous {role} has won the round!")
