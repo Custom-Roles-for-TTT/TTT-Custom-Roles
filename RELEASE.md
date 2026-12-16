@@ -1,5 +1,11 @@
 # Release Notes
 
+## 2.5.11 (Beta)
+**Released:**
+
+### Fixes
+Ported "TTT: voice mute fixes" from base TTT
+
 ## 2.5.10 (Beta)
 **Released: December 12th, 2026**
 
