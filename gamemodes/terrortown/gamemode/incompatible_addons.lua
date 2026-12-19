@@ -53,6 +53,7 @@ local incompatible = {
     ["3022749770"] = { reason = "Overwrites core files required for Custom Roles for TTT" }, -- TTT Base Traitor Items Reworked by Emzatin
     ["693582992"] = { reason = "Overwrites core files required for Custom Roles for TTT", alt = "3025019026"}, -- TTT M9K Weapons Pack (With icon) by LittlEpande
     ["3232212951"] = { reason = "Overwrites core files required for Custom Roles for TTT" }, -- Thaye's Enhanced TTT Weapon Base by tha.ye
+    ["2516530741"] = { reason = "Overwrites core files required for Custom Roles for TTT" }, -- Colour coding for TTT C4 by Paul
 
     -- Damage Logs
     ["663328966"] = { reason = "Damage logs are not compatible with any non-default roles.", alt = "2306802961" }, -- TTT RDM Manager With Damage Logs by Schmatty
