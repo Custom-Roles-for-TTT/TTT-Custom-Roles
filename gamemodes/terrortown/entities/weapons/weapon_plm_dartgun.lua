@@ -89,6 +89,7 @@ function SWEP:PrimaryAttack()
     end
 
     owner:FireBullets(bullet)
+    self:SendWeaponAnim(self.PrimaryAnim)
 
     if owner:IsNPC() or (not owner.ViewPunch) then return end
     owner:ViewPunch(Angle(util.SharedRandom(self:GetClass(), -0.2, -0.1, 0) * self.Primary.Recoil, util.SharedRandom(self:GetClass(), -0.1, 0.1, 1) * self.Primary.Recoil, 0))

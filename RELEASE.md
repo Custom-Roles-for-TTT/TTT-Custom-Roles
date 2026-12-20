@@ -4,7 +4,8 @@
 **Released:**
 
 ### Fixes
-Ported "TTT: voice mute fixes" from base TTT
+- Fixed Plaguemaster's dart gun not playing firing animations
+- Ported "TTT: voice mute fixes" from base TTT
 
 ## 2.5.10 (Beta)
 **Released: December 12th, 2026**
