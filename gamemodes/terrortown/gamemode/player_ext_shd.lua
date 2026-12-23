@@ -151,8 +151,19 @@ function plymeta:IsSameTeam(target)
     elseif self:IsInnocentTeam() and target:IsInnocentTeam() then
         return true
     end
-    return self:GetRole() == target:GetRole()
+
+    local selfRole = self:GetRole()
+    local targetRole = target:GetRole()
+    if selfRole == targetRole then
+        return true
+    end
+
+    -- If our allies include the target or vice versa, we're allies
+    local selfAlliedRoles = ROLE_ALLIED_ROLES[selfRole] or {}
+    local targetAlliedRoles = ROLE_ALLIED_ROLES[targetRole] or {}
+    return TableHasValue(selfAlliedRoles, targetRole) or TableHasValue(targetAlliedRoles, selfRole)
 end
+
 function plymeta:GetRoleTeam(detectivesAreInnocent)
     return player.GetRoleTeam(self:GetRole(), detectivesAreInnocent)
 end

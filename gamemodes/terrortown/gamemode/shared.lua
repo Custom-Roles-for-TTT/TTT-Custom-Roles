@@ -32,7 +32,7 @@ local TableInsert = table.insert
 include("player_class/player_ttt.lua")
 
 -- Version string for display and function for version checks
-CR_VERSION = "2.5.10"
+CR_VERSION = "2.5.11"
 CR_BETA = true
 CR_WORKSHOP_ID = CR_BETA and "2404251054" or "2421039084"
 
@@ -942,6 +942,7 @@ ROLE_DATA_EXTERNAL = {}
 ROLE_TRANSLATIONS = {}
 
 -- Role features
+ROLE_ALLIED_ROLES = {}
 ROLE_CONVARS = {}
 ROLE_HOOK_REGISTRATION_DEPENDENCIES = {}
 ROLE_HOOK_REGISTRATION_KEY = {}
@@ -1144,6 +1145,10 @@ function RegisterRole(tbl)
 
     if type(tbl.hookregistrationdependencies) == "table" then
         ROLE_HOOK_REGISTRATION_DEPENDENCIES[roleID] = tbl.hookregistrationdependencies
+    end
+
+    if type(tbl.alliedroles) == "table" then
+        ROLE_ALLIED_ROLES[roleID] = tbl.alliedroles
     end
 
     -- Equipment

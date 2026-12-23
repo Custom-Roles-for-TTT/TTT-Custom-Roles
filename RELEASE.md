@@ -7,6 +7,9 @@
 - Fixed Plaguemaster's dart gun not playing firing animations
 - Ported "TTT: voice mute fixes" from base TTT
 
+### Developer
+- Added ability to specify the allied roles of an external independent or jester role via the new `ROLE.alliedroles` property
+
 ## 2.5.10 (Beta)
 **Released: December 12th, 2026**
 
