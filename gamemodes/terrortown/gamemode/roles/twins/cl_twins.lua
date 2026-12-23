@@ -150,11 +150,11 @@ AddHook("TTTTutorialRoleText", "Twins_TTTTutorialRoleText", function(role, title
 
         local html = "The " .. ROLE_STRINGS[ROLE_GOODTWIN] .. " is a member of the <span style='color: rgb(" .. roleColor.r .. ", " .. roleColor.g .. ", " .. roleColor.b .. ")'>innocent team</span> who has an evil counterpart on the <span style='color: rgb(" .. traitorColor.r .. ", " .. traitorColor.g .. ", " .. traitorColor.b .. ")'>traitor team</span>."
 
-        html = html .. "<span style='display: block; margin-top: 10px;'>The twins <span style='color: rgb(" .. roleColor.r .. ", " .. roleColor.g .. ", " .. roleColor.b .. ")'>cannot damage each other</span> unless they are the last non-jester players alive."
+        html = html .. "<span style='display: block; margin-top: 10px;'>The twins <span style='color: rgb(" .. roleColor.r .. ", " .. roleColor.g .. ", " .. roleColor.b .. ")'>cannot damage each other</span> unless they are the last non-jester players alive.</span>"
 
         local invulnerability_timer = GetConVar("ttt_twins_invulnerability_timer"):GetInt()
         if invulnerability_timer > 0 then
-            html = html .. "<span style='display: block; margin-top: 10px;'>If one twin dies, the other is given " .. invulnerability_timer .. " second(s) of invulnerability."
+            html = html .. "<span style='display: block; margin-top: 10px;'>If one twin dies, the other is given " .. invulnerability_timer .. " second(s) of invulnerability.</span>"
         end
 
         return html
@@ -164,11 +164,11 @@ AddHook("TTTTutorialRoleText", "Twins_TTTTutorialRoleText", function(role, title
 
         local html = "The " .. ROLE_STRINGS[ROLE_EVILTWIN] .. " is a member of the <span style='color: rgb(" .. roleColor.r .. ", " .. roleColor.g .. ", " .. roleColor.b .. ")'>traitor team</span> who has a good counterpart on the <span style='color: rgb(" .. innocentColor.r .. ", " .. innocentColor.g .. ", " .. innocentColor.b .. ")'>innocent team</span>."
 
-        html = html .. "<span style='display: block; margin-top: 10px;'>The twins <span style='color: rgb(" .. roleColor.r .. ", " .. roleColor.g .. ", " .. roleColor.b .. ")'>cannot damage each other</span> unless they are the last non-jester players alive."
+        html = html .. "<span style='display: block; margin-top: 10px;'>The twins <span style='color: rgb(" .. roleColor.r .. ", " .. roleColor.g .. ", " .. roleColor.b .. ")'>cannot damage each other</span> unless they are the last non-jester players alive.</span>"
 
         local invulnerability_timer = GetConVar("ttt_twins_invulnerability_timer"):GetInt()
         if invulnerability_timer > 0 then
-            html = html .. "<span style='display: block; margin-top: 10px;'>If one twin dies, the other is given " .. invulnerability_timer .. " second(s) of invulnerability."
+            html = html .. "<span style='display: block; margin-top: 10px;'>If one twin dies, the other is given " .. invulnerability_timer .. " second(s) of invulnerability.</span>"
         end
 
         return html
