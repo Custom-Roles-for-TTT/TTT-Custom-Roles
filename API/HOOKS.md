@@ -773,7 +773,7 @@ Called before a player's role start-of-round popup message is displayed, allowin
 
 ### TTTRolesLoaded()
 Called after all roles and role modifications have been loaded.\
-*Realm:* Client\
+*Realm:* Client and Server\
 *Added in:* 1.5.3
 
 ### TTTRoleSpawnsArtificially(role)

@@ -493,6 +493,7 @@ ttt_scout_hidden_roles                         ""      // Names of roles that ca
 // DETECTIVE TEAM SETTINGS
 // All Detective Roles
 ttt_detectives_search_only                     1       // Whether only detectives can search bodies or not
+ttt_detectives_search_only_ammo                0       // Whether only detectives can reveal the ammunition of the weapon used to kill a body. Once a detective searches a body, this information will be available to all players. Ignored when "ttt_detectives_search_only" is enabled or "ttt_detectives_search_only_wep" is disabled.
 ttt_detectives_search_only_c4                  0       // Whether only detectives can reveal a body's C4 disarm code. Once a detective searches a body, this information will be available to all players. Ignored when "ttt_detectives_search_only" is enabled.
 ttt_detectives_search_only_dmg                 0       // Whether only detectives can reveal the type of damage used to kill a body. Once a detective searches a body, this information will be available to all players. Ignored when "ttt_detectives_search_only" is enabled.
 ttt_detectives_search_only_dtime               0       // Whether only detectives can reveal a body's death time. Once a detective searches a body, this information will be available to all players. Ignored when "ttt_detectives_search_only" is enabled.
@@ -503,7 +504,7 @@ ttt_detectives_search_only_killer              0       // Whether only detective
 ttt_detectives_search_only_lastid              0       // Whether only detectives can reveal the last player a body saw before death. Once a detective searches a body, this information will be available to all players. Ignored when "ttt_detectives_search_only" is enabled.
 ttt_detectives_search_only_nick                0       // Whether only detectives can reveal a body's name. Once a detective searches a body, this information will be available to all players. Ignored when "ttt_detectives_search_only" is enabled.
 ttt_detectives_search_only_role                0       // Whether only detectives can reveal a body's role. Once a detective searches a body, this information will be available to all players. Ignored when "ttt_detectives_search_only" is enabled.
-ttt_detectives_search_only_team                0       // Whether only detectives can reveal a body's tea,. Once a detective searches a body, this information will be available to all players. Ignored when "ttt_detectives_search_only" is enabled or "ttt_detectives_search_only_role" is disabled.
+ttt_detectives_search_only_team                0       // Whether only detectives can reveal a body's team. Once a detective searches a body, this information will be available to all players. Ignored when "ttt_detectives_search_only" is enabled or "ttt_detectives_search_only_role" is disabled.
 ttt_detectives_search_only_stime               0       // Whether only detectives can reveal a body's DNA decay time. Once a detective searches a body, this information will be available to all players. Ignored when "ttt_detectives_search_only" is enabled.
 ttt_detectives_search_only_wep                 0       // Whether only detectives can reveal the weapon used to kill a body. Once a detective searches a body, this information will be available to all players. Ignored when "ttt_detectives_search_only" is enabled.
 ttt_detectives_search_only_words               0       // Whether only detectives can reveal a body's last words (if last words is enabled). Once a detective searches a body, this information will be available to all players. Ignored when "ttt_detectives_search_only" is enabled.
@@ -1384,6 +1385,8 @@ ttt_corpse_search_team_text_innocent           0       // Whether corpse searche
 ttt_corpse_search_team_text_monster            0       // Whether corpse searches of monsters should include flavor text hinting at the team of their killer
 ttt_corpse_search_team_text_independent        0       // Whether corpse searches of independents should include flavor text hinting at the team of their killer
 ttt_corpse_search_team_text_jester             0       // Whether corpse searches of jesters should include flavor text hinting at the team of their killer
+ttt_corpse_search_player_team                  0       // Whether corpse searches should only show the team of the player that was killed, rather than their full role
+ttt_corpse_search_weapon_ammo                  0       // Whether corpse searches should only show the ammo of the weapon that was used to kill the player, rather than the full weapon
 ttt_color_mode_override                        "none"  // Forces all players to have a certain role color setting. none (let user decide), default, simple, protan, deutan, tritan
 ttt_spectators_see_roles                       0       // Whether spectators (not dead players) should be able to see the roles of all players
 ttt_weapon_transfer_ownership                  0       // Whether the ownership of a shop item should transfer each time its picked up

@@ -12,6 +12,8 @@ CreateConVar("ttt_corpse_search_killer_team_text_monster", "0", FCVAR_REPLICATED
 CreateConVar("ttt_corpse_search_killer_team_text_independent", "0", FCVAR_REPLICATED, "Whether corpse searches should include flavor text hinting at the team of their independent killer", 0, 1)
 CreateConVar("ttt_corpse_search_killer_team_text_jester", "0", FCVAR_REPLICATED, "Whether corpse searches should include flavor text hinting at the team of their jester team killer", 0, 1)
 CreateConVar("ttt_corpse_search_killer_team_text_plain", "0", FCVAR_REPLICATED, "Whether corpse searches should include plain text showing the team of their killer. Only used alongside the \"ttt_corpse_search_killer_team_text_*\" convars", 0, 1)
+CreateConVar("ttt_corpse_search_player_team", "0", FCVAR_REPLICATED, "Whether corpse searches should only show the team of the player that was killed, rather than their full role", 0, 1)
+CreateConVar("ttt_corpse_search_weapon_ammo", "0", FCVAR_REPLICATED, "Whether corpse searches should only show the ammo of the weapon that was used to kill the player, rather than the full weapon", 0, 1)
 CreateConVar("ttt_corpse_search_auto_confirm", "1", FCVAR_REPLICATED, "Whether corpse searches automatically confirm the death of the player", 0, 1)
 
 CORPSE = CORPSE or {}
