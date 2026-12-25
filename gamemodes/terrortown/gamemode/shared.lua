@@ -1676,6 +1676,7 @@ MSG_PRINTCENTER = 4 -- Keep this the same value as HUD_PRINTCENTER just in case
 
 -- Corpse stuff
 CORPSE_ICON_TYPES = {
+    "ammo",
     "c4",
     "dmg",
     "dtime",

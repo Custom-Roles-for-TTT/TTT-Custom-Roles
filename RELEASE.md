@@ -3,6 +3,9 @@
 ## 2.5.11 (Beta)
 **Released:**
 
+### Additions
+- Added ability to show the ammunition used to kill a player in their corpse search instead of the weapon for both detective-only search (`ttt_corpse_search_weapon_ammo 1`) and otherwise (`ttt_detectives_search_only_ammo 0`, when `ttt_detectives_search_only_wep 1`)
+
 ### Fixes
 - Fixed Plaguemaster's dart gun not playing firing animations
 - Ported "TTT: voice mute fixes" from base TTT

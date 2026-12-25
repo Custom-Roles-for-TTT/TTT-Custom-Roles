@@ -20,6 +20,7 @@ local dtt = { search_dmg_crush = DMG_CRUSH, search_dmg_bullet = DMG_BULLET, sear
 local client
 
 local corpse_search_killer_team_text_plain = GetConVar("ttt_corpse_search_killer_team_text_plain")
+local corpse_search_weapon_ammo = GetConVar("ttt_corpse_search_weapon_ammo")
 
 -- "From their body you can tell XXX"
 local function DmgToText(d)
@@ -63,6 +64,7 @@ local function WeaponToIcon(d)
 end
 
 local TypeToMat = {
+    ammo = "ammo",
     nick = "id",
     words = "halp",
     eq_armor = "armor",
@@ -124,6 +126,7 @@ end
 function PreprocSearch(raw)
     local detectiveSearchOnly = GetConVar("ttt_detectives_search_only"):GetBool() and not (GetConVar("ttt_all_search_postround"):GetBool() and GetRoundState() ~= ROUND_ACTIVE)
     local hasRole = false
+    local hasWep = false
     local search = {}
     for t, d in pairs(raw) do
         search[t] = { img = nil, text = "", p = 30 }
@@ -225,13 +228,34 @@ function PreprocSearch(raw)
         elseif t == "dmg" then
             search[t].text = DmgToText(d)
             search[t].p = 12
-        elseif t == "wep" then
+        elseif t == "wep" and not corpse_search_weapon_ammo:GetBool() then
             local wep = util.WeaponForClass(d)
             local wname = wep and LANG.TryTranslation(wep.PrintName)
 
             if wname then
                 search[t].text = PT("search_weapon", { weapon = wname })
                 search[t].p = 11
+                hasWep = true
+                search["ammo"] = nil
+            end
+        elseif t == "ammo" then
+            if hasWep then
+                search[t] = nil
+            else
+                local wep = util.WeaponForClass(d)
+                local aname = nil
+                -- We have no way of knowing if secondary ammo was used so we'll just assume primary
+                if wep and wep.Primary and wep.Primary.Ammo then
+                    local ammo = string.lower(wep.Primary.Ammo)
+                    if ammo ~= "none" then
+                        aname = LANG.TryTranslation("ammo_" .. ammo)
+                    end
+                end
+
+                if aname then
+                    search[t].text = PT("search_ammo", { ammo = aname })
+                    search[t].p = 11
+                end
             end
         elseif t == "head" then
             if d then
@@ -651,6 +675,7 @@ local function ReceiveRagdollSearch()
     -- Kill info
     search.dmg = net.ReadUInt(30)
     search.wep = net.ReadString()
+    search.ammo = search.wep
     search.head = net.ReadBool()
     search.dtime = net.ReadUInt(15)
     search.killer = player.GetBySteamID64(net.ReadUInt64())
