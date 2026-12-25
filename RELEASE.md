@@ -5,6 +5,8 @@
 
 ### Additions
 - Added ability to show the ammunition used to kill a player in their corpse search instead of the weapon for both detective-only search (`ttt_corpse_search_weapon_ammo 1`) and otherwise (`ttt_detectives_search_only_ammo 0`, when `ttt_detectives_search_only_wep 1`)
+- Added ability to show the team of a killed player in their corpse search instead of their full role for detective-only search (`ttt_corpse_search_player_team 1`)
+  - NOTE: This was already possible to do when detective-only search was disabled
 
 ### Fixes
 - Fixed Plaguemaster's dart gun not playing firing animations

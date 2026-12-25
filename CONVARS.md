@@ -1385,6 +1385,7 @@ ttt_corpse_search_team_text_innocent           0       // Whether corpse searche
 ttt_corpse_search_team_text_monster            0       // Whether corpse searches of monsters should include flavor text hinting at the team of their killer
 ttt_corpse_search_team_text_independent        0       // Whether corpse searches of independents should include flavor text hinting at the team of their killer
 ttt_corpse_search_team_text_jester             0       // Whether corpse searches of jesters should include flavor text hinting at the team of their killer
+ttt_corpse_search_player_team                  0       // Whether corpse searches should only show the team of the player that was killed, rather than their full role
 ttt_corpse_search_weapon_ammo                  0       // Whether corpse searches should only show the ammo of the weapon that was used to kill the player, rather than the full weapon
 ttt_color_mode_override                        "none"  // Forces all players to have a certain role color setting. none (let user decide), default, simple, protan, deutan, tritan
 ttt_spectators_see_roles                       0       // Whether spectators (not dead players) should be able to see the roles of all players

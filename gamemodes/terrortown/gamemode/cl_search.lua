@@ -21,6 +21,7 @@ local client
 
 local corpse_search_killer_team_text_plain = GetConVar("ttt_corpse_search_killer_team_text_plain")
 local corpse_search_weapon_ammo = GetConVar("ttt_corpse_search_weapon_ammo")
+local corpse_search_player_team = GetConVar("ttt_corpse_search_player_team")
 
 -- "From their body you can tell XXX"
 local function DmgToText(d)
@@ -138,7 +139,7 @@ function PreprocSearch(raw)
             search[t].text = PT("search_nick", { player = d })
             search[t].p = 1
             search[t].nick = d
-        elseif t == "role" then
+        elseif t == "role" and not corpse_search_player_team:GetBool() then
             -- ROLE_NONE means this data was specifically not sent from the client
             if d ~= ROLE_NONE then
                 search[t].text = PT("search_role", { role = ROLE_STRINGS_EXT[d] })
