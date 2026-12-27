@@ -6,6 +6,7 @@ local table = table
 
 local AddHook = hook.Add
 local TableInsert = table.insert
+local TableHasValue = table.HasValue
 
 -- Vampire prime death modes
 VAMPIRE_DEATH_NONE = 0
@@ -42,7 +43,12 @@ function plymeta:GetVampireAlly()
     elseif TRAITOR_ROLES[ROLE_VAMPIRE] then
         return TRAITOR_ROLES[role]
     end
-    return role == ROLE_VAMPIRE
+    if role == ROLE_VAMPIRE then return true end
+
+    -- If our allies include the target or vice versa, we're allies
+    local selfAlliedRoles = ROLE_ALLIED_ROLES[ROLE_VAMPIRE] or {}
+    local targetAlliedRoles = ROLE_ALLIED_ROLES[role] or {}
+    return TableHasValue(selfAlliedRoles, role) or TableHasValue(targetAlliedRoles, ROLE_VAMPIRE)
 end
 
 plymeta.IsVampirePrime = plymeta.GetVampirePrime
