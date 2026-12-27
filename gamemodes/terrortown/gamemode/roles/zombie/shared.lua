@@ -6,6 +6,7 @@ local table = table
 
 local AddHook = hook.Add
 local TableInsert = table.insert
+local TableHasValue = table.HasValue
 
 -- Zombie friendly fire modes
 ZOMBIE_FF_MODE_NONE = 0
@@ -55,7 +56,12 @@ function plymeta:GetZombieAlly()
     elseif TRAITOR_ROLES[ROLE_ZOMBIE] then
         return TRAITOR_ROLES[role]
     end
-    return role == ROLE_ZOMBIE or role == ROLE_MADSCIENTIST
+    if role == ROLE_ZOMBIE or role == ROLE_MADSCIENTIST then return true end
+
+    -- If our allies include the target or vice versa, we're allies
+    local selfAlliedRoles = ROLE_ALLIED_ROLES[ROLE_ZOMBIE] or {}
+    local targetAlliedRoles = ROLE_ALLIED_ROLES[role] or {}
+    return TableHasValue(selfAlliedRoles, role) or TableHasValue(targetAlliedRoles, ROLE_ZOMBIE)
 end
 
 plymeta.IsZombiePrime = plymeta.GetZombiePrime

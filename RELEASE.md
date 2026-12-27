@@ -14,6 +14,7 @@
 
 ### Developer
 - Added ability to specify the allied roles of an external independent or jester role via the new `ROLE.alliedroles` property
+- Updated `plymeta:IsSameTeam`, `plymeta:IsZombieAlly`, and `plymeta:IsVampireAlly` methods to use new allied roles property
 
 ## 2.5.10 (Beta)
 **Released: December 12th, 2026**
