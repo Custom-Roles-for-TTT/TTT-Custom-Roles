@@ -1,0 +1,7 @@
+"UnlitGeneric"
+{
+ "$basetexture" "vgui/ttt/icon_ammo_alyxgun"
+ "$vertexcolor" 1
+ "$vertexalpha" 1
+ "$translucent" 1
+}

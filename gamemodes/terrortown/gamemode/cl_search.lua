@@ -64,8 +64,29 @@ local function WeaponToIcon(d)
     return wep and wep.Icon or "vgui/ttt/icon_nades"
 end
 
+local function WeaponToAmmoIcon(d)
+    local wep = util.WeaponForClass(d)
+    local path
+    if wep then
+        -- Use the generic grenades icon if this is a grenade
+        if wep.IsGrenade then
+            path = "nades"
+        -- We have no way of knowing if secondary ammo was used so we'll just assume primary
+        elseif wep.Primary and wep.Primary.Ammo then
+            local ammo = string.lower(wep.Primary.Ammo)
+            path = "ammo_" .. ammo
+        end
+    end
+
+    -- Default to pistol if we are missing a custom icon for this
+    if not file.Exists("materials/vgui/ttt/icon_" .. path .. ".vmt", "GAME") then
+        return "ammo_pistol"
+    end
+    return path
+end
+
 local TypeToMat = {
-    ammo = "ammo",
+    ammo = WeaponToAmmoIcon,
     nick = "id",
     words = "halp",
     eq_armor = "armor",
@@ -245,11 +266,17 @@ function PreprocSearch(raw)
             else
                 local wep = util.WeaponForClass(d)
                 local aname = nil
-                -- We have no way of knowing if secondary ammo was used so we'll just assume primary
-                if wep and wep.Primary and wep.Primary.Ammo then
-                    local ammo = string.lower(wep.Primary.Ammo)
-                    if ammo ~= "none" then
-                        aname = LANG.TryTranslation("ammo_" .. ammo)
+                if wep then
+                    -- Show a special message for grenades since they don't have ammo
+                    if wep.IsGrenade then
+                        search[t].text = T("search_grenade")
+                        search[t].p = 11
+                    -- We have no way of knowing if secondary ammo was used so we'll just assume primary
+                    elseif wep.Primary and wep.Primary.Ammo then
+                        local ammo = string.lower(wep.Primary.Ammo)
+                        if ammo ~= "none" then
+                            aname = LANG.TryTranslation("ammo_" .. ammo)
+                        end
                     end
                 end
 
