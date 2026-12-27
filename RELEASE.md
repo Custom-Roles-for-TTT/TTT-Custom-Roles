@@ -1,5 +1,11 @@
 # Release Notes
 
+## 2.5.12 (Beta)
+**Released**
+
+### Changes
+- Changed body search ammo information to use a different icon per ammo type
+
 ## 2.5.11 (Beta)
 **Released: December 26th, 2026**
 
