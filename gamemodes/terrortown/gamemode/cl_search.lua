@@ -78,9 +78,9 @@ local function WeaponToAmmoIcon(d)
         end
     end
 
-    -- Default to pistol if we are missing a custom icon for this
+    -- Default to an unknown image if we are missing a custom icon for this
     if not file.Exists("materials/vgui/ttt/icon_" .. path .. ".vmt", "GAME") then
-        return "ammo_pistol"
+        return "ammo_default"
     end
     return path
 end
