@@ -175,7 +175,7 @@ Handles player highlighting (colored glow around players) rules for the local pl
 - *onlyShowEnemies* - Whether to only highlight players whose roles are explicitly enemies of the local player. If this is `true` then allies will not be highlighted. If both this and *showJesters* are `true` then neither allies nor jesters will be highlighted
 
 ### RegisterRole(roleTable)
-Registers a role with Custom Roles for TTT. See [here](CREATE_YOUR_OWN_ROLE.md) for instructions on how to create a role and role table structure.\
+Registers a role with Custom Roles for TTT. See [here](../CREATE_YOUR_OWN_ROLE.md) for instructions on how to create a role and role table structure.\
 *Realm:* Client and Server\
 *Added in:* 1.0.9
 
