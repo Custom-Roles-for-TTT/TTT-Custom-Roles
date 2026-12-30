@@ -82,8 +82,7 @@ L.equip_title = "Equipment"
 L.equip_tabtitle = "Order Equipment"
 
 L.equip_status = "Ordering status"
-L.equip_cost = "You have {num} credit(s) remaining."
-L.equip_help_cost = "Every piece of equipment you buy costs 1 credit."
+L.equip_cost = "You have {num} credit(s) remaining.\nEvery piece of equipment you buy costs {cost} credit{costplural}."
 
 L.equip_help_carry = "You can only buy things for which you have room."
 L.equip_carry = "You can carry this equipment."

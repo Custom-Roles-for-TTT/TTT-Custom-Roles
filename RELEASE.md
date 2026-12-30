@@ -3,6 +3,9 @@
 ## 2.5.12 (Beta)
 **Released**
 
+### Fixes
+- Fixed shop credits tooltip not showing the vanilla TTT message about everything costing 1 credit
+
 ### Changes
 - Changed body search ammo information to use a different icon per ammo type
 
