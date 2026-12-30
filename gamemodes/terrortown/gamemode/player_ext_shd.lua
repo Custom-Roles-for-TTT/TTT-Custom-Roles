@@ -382,6 +382,10 @@ end
 
 function plymeta:GetCredits() return self.equipment_credits or 0 end
 
+function plymeta:GetEquipmentCost()
+    return CallHook("TTTPlayerEquipmentCost", nil, self) or 1
+end
+
 function plymeta:GetEquipmentItems() return self.equipment_items end
 
 -- Given an equipment id, returns if player owns this. Given nil, returns if

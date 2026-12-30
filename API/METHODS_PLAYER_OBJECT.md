@@ -127,6 +127,11 @@ Gets the role that should be displayed for the player.\
 - *display_role* - The role that should be displayed for the player.
 - *changed* - Whether the return value was changed and should be hidden
 
+### plymeta:GetEquipmentCost()  
+Gets the player's cost of buying equipment, defaulting to `1`.\
+*Realm*: Client and Server\
+*Added in*: 2.5.12 
+
 ### plymeta:GetForcedRole()
 Gets the player's forced role if one was set with `plymeta:ForceRoleNextRound(role)`. Returns `false` otherwise.\
 *Realm:* Server\

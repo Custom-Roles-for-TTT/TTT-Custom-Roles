@@ -461,8 +461,9 @@ function GM:TTTCanOrderEquipment(ply, id, is_item)
     if ply:IsShopPurchaseDisabled(id, is_item) then
         -- Remove the credit for this item anyway
         -- Things that implement the `TTTIsShopPurchaseDisabled` hook can determine if they want to give the credit back or not
-        if ply:GetCredits() > 0 then
-            ply:SubtractCredits(1)
+        local cost = ply:GetEquipmentCost()
+        if ply:GetCredits() >= cost then
+            ply:SubtractCredits(cost)
         end
         return false
     end
@@ -498,7 +499,8 @@ local function OrderEquipment(ply, cmd, args)
     if not ply:IsActiveShopRole() then return end
 
     -- no credits, can't happen when buying through menu as button will be off
-    if ply:GetCredits() < 1 then return end
+    local cost = ply:GetEquipmentCost()
+    if ply:GetCredits() < cost then return end
 
     -- it's an item if the arg is an id instead of an ent name
     local id = args[1]
@@ -679,7 +681,7 @@ local function OrderEquipment(ply, cmd, args)
     end
 
     if received then
-        ply:SubtractCredits(1)
+        ply:SubtractCredits(cost)
         if should_give then
             LANG.Msg(ply, "buy_received")
 

@@ -516,8 +516,10 @@ local function PreqLabels(parent, x, y)
     tbl.credits.lbl:MoveRightOf(tbl.credits.img)
 
     tbl.credits.Check = function(s, sel)
-        local credits = LocalPlayer():GetCredits()
-        return credits > 0, " " .. credits, GetPTranslation("equip_cost", { num = credits })
+        local ply = LocalPlayer()
+        local cost = ply:GetEquipmentCost()
+        local credits = ply:GetCredits()
+        return credits >= cost, " " .. credits, GetPTranslation("equip_cost", { num = credits, cost = cost, costplural = cost > 1 and "s" or ""  })
     end
 
     -- carry icon
@@ -675,7 +677,8 @@ local function CanOrder(item, owned_ids)
     if not ListPanel.update_preqs(item) then return false end
 
     local ply = LocalPlayer()
-    if ply:GetCredits() <= 0 then return false end
+    local cost = ply:GetEquipmentCost()
+    if ply:GetCredits() < cost then return false end
 
     -- already owned
     if TableHasValue(owned_ids, item.id) then
@@ -893,12 +896,13 @@ local function TraitorMenuPopup()
     dsheet:SetPos(0, 0)
     dsheet:StretchToParent(m, m + 25, m, m)
 
+    local cost = ply:GetEquipmentCost()
     local credits = ply:GetCredits()
     local show = false
     -- Only show the shop for roles that have it (or have been promoted/activated to have it)
     local hasShop = ply:CanUseShop()
     if hasShop then
-        local can_order = credits > 0
+        local can_order = credits >= cost
         local padding = dsheet:GetPadding()
 
         local dequip = vgui.Create("DPanel", dsheet)

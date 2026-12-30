@@ -6,6 +6,10 @@
 ### Changes
 - Changed body search ammo information to use a different icon per ammo type
 
+### Developer
+- Added a `TTTPlayerEquipmentCost` hook and the corresponding `plymeta:GetEquipmentCost` method that calls it
+  - Used to change how many credits a player must pay when buying from the equipment menu
+
 ## 2.5.11 (Beta)
 **Released: December 26th, 2026**
 

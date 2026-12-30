@@ -46,7 +46,7 @@ Called when a player searches a body, passing the search info and the equipment 
 Changed `eq` parameter to be a table of the body's owned equipment IDs instead of a bitmask.\
 *NOTE:* If an error happened while calling this hook, we will call it again and pass `0` for the `eq` parameter to at least allow the body search dialog to open.\
 *Realm:* Client\
-*Added in:*: 1.0.0\
+*Added in:* 1.0.0\
 *Parameters:*
 - *search* - The body's search info
 - *eq* - A table of the body's owned equipment IDs 
@@ -142,7 +142,7 @@ Called when determining if a player can be respawned as the given role.\
 - *ply* - The target player who is potentially respawning as a new role
 - *role* - The role the player is respawning as (see `ROLE_*` global enumeration)
 
-*Return*: Whether to allow this player to respawn as the given role. (Defaults to `true`)
+*Return:* Whether to allow this player to respawn as the given role. (Defaults to `true`)
 
 ### TTTCanTransferWeaponOwnership(ply, wep)
 Called when determining if a player can have ownership of a specific weapon transferred to them.\
@@ -394,7 +394,7 @@ Called to check whether a player is currently respawning.\
 
 ### TTTIsRoleAbilityDisabled(ply, ...)
 Called to check whether a player's role ability is disabled.\
-*NOTE*: This will be called every time something queries for whether a player's role ability is disabled as long as is remains enabled.\
+*NOTE:* This will be called every time something queries for whether a player's role ability is disabled as long as is remains enabled.\
 *Realm:* Client and Server\
 *Added in:* 2.2.9\
 *Parameters:*
@@ -405,8 +405,8 @@ Called to check whether a player's role ability is disabled.\
 
 ### TTTIsShopPurchaseDisabled(ply, ...)
 Called to check whether a player's shop purchases are disabled.\
-*NOTE*: This will be called every time something queries for whether a player's shop purchases is disabled as long as they remain enabled.\
-*NOTE*: If `true` is returned from this hook, the player's shop purchase will be silently blocked and they will have 1 credit removed.\
+*NOTE:* This will be called every time something queries for whether a player's shop purchases is disabled as long as they remain enabled.\
+*NOTE:* If `true` is returned from this hook, the player's shop purchase will be silently blocked and they will have 1 credit removed.\
 *Realm:* Server\
 *Added in:* 2.2.9\
 *Parameters:*
@@ -524,9 +524,9 @@ Called for each player who is alive during the `Tick` hook.\
 
 ### TTTPlayerCanSendCredits(ply, credits, hasShop, canSend)
 Called when a player opens the equipment window to determine whether the credits transfer tab should show.\
-*Realm*: Client\
-*Added in*: 2.1.14\
-*Parameters*:
+*Realm:* Client\
+*Added in:* 2.1.14\
+*Parameters:*
 - *ply* - The player that is trying to send credits
 - *credits* - The number of credits the player has
 - *hasShop* - Whether the player has a shop
@@ -537,9 +537,9 @@ Called when a player opens the equipment window to determine whether the credits
 ### TTTPlayerCanSendCreditsTo(ply, target, canSend)
 Called on the client when a player opens the equipment window to determine which other players are valid transfer targets.\
 Called on the server when a player attempts to transfer credits to another player to determine whether the target is valid.\
-*Realm*: Client and Server\
-*Added in*: 2.1.14\
-*Parameters*:
+*Realm:* Client and Server\
+*Added in:* 2.1.14\
+*Parameters:*
 - *ply* - The player that is trying to send credits
 - *target* - The player that we're checking as a potential target
 - *canSend* - Whether the player can normally send credits
@@ -554,6 +554,15 @@ Called whenever a player's credits are added to or subtracted from.\
 - *ply* - The player whose credits changed
 - *amount* - The amount the player's credits changed by
 
+### TTTPlayerEquipmentCost(ply)
+Called to determine what the cost of a player's equipment purchases should be.\
+*Realm:* Client and Server\
+*Added in:* 2.5.12\
+*Parameters:*
+- *ply* - The player whose equipment cost is being retrieved
+
+*Return:* The new number of credits to require for equipment purchases. Return nothing to use the default of `1`.
+
 ### TTTPlayerHealthChanged(ply, oldHealth, newHealth)
 Called when a player's health changes.\
 *Realm:* Client and Server\
@@ -565,17 +574,17 @@ Called when a player's health changes.\
 
 ### TTTPlayerPassesTraitorCheck(ply, ent)  
 Called when a player undergoes a traitor check (e.g. a traitor tester).\
-*Realm*: Server\
-*Added in*: 2.4.5\
-*Parameters*:
+*Realm:* Server\
+*Added in:* 2.4.5\
+*Parameters:*
 - *ply* - The player is being checked
 - *ent* - The map entity doing the checking
 
 ### TTTPlayerRagdolled(ply, ragdoll)
 Called after a player is ragdolled.\
-*Realm*: Server\
-*Added in*: 2.3.2\
-*Parameters*:
+*Realm:* Server\
+*Added in:* 2.3.2\
+*Parameters:*
 - *ply* - The player who was ragdolled
 - *ragdoll* - The ragdoll that was created
 
@@ -607,9 +616,9 @@ Called before a player is spawned for a round. Also used when reviving a player 
 
 ### TTTPlayerUnRagdolled(ply, ragdoll)
 Called after a player is un-ragdolled.\
-*Realm*: Server\
-*Added in*: 2.3.2\
-*Parameters*:
+*Realm:* Server\
+*Added in:* 2.3.2\
+*Parameters:*
 - *ply* - The player who was un-ragdolled
 - *ragdoll* - The ragdoll that was removed
 
@@ -1020,13 +1029,13 @@ Called when a player buys a random item from the shop.\
 
 ### TTTShouldHideFromHighlight(ply, client)
 Called when a player is about to be highlighted, allowing you to block that from happening.\
-*Realm*: Client\
-*Added in*: 2.3.2\
+*Realm:* Client\
+*Added in:* 2.3.2\
 *Parameters:*
 - *ply* - The target player being highlighted
 - *client* - The local player
 
-*Return*: `true` to stop this player from being highlighted 
+*Return:* `true` to stop this player from being highlighted 
 
 ### TTTShouldPlayerSmoke(ply, client, shouldSmoke, smokeColor, smokeParticle, smokeOffset)
 Called when during a player's `Think`, allowing a player to emit smoke with different visual effects.\
@@ -1100,9 +1109,9 @@ Called when a player should be shown a role-specific spectator HUD, allowing tha
 
 ### TTTSpectatorSpiritCreated(ply, spirit)
 Called when a player dies and a spirit entity is created to follow them.\
-*Realm*: Server\
-*Added in*: 2.3.2\
-*Parameters*:
+*Realm:* Server\
+*Added in:* 2.3.2\
+*Parameters:*
 - *ply* - The player that died
 - *spirit* - The spirit entity that was created to follow the player
 
@@ -1152,7 +1161,7 @@ Called before a player's sprint stamina is recovered. Used to adjust how fast th
 
 ### TTTSprintStateChange(ply, sprinting, wasSprinting)
 Called when a player starts or stops sprinting.\
-*NOTE*: This represents the change in player speed, not the change in the `Sprinting` player variable.\
+*NOTE:* This represents the change in player speed, not the change in the `Sprinting` player variable.\
 *NOTE:* This hook is [predicted](https://wiki.facepunch.com/gmod/prediction). This means that in singleplayer, it will not be called in the Client realm.\
 *Realm:* Client and Server\
 *Added in:* 1.8.8\
