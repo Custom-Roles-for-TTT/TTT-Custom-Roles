@@ -580,6 +580,17 @@ Called when a player undergoes a traitor check (e.g. a traitor tester).\
 - *ply* - The player is being checked
 - *ent* - The map entity doing the checking
 
+### TTTPlayerPushForce(ply, pusher, pushforce)  
+Called before a player is being pushed, allowing for the push force to be modified.\
+*Realm:* Server\
+*Added in:* 2.5.12\
+*Parameters:*
+- *ply* - The player is being pushed
+- *pusher* - The player doing the pushing
+- *pushforce* - The amount of force being applied when the push happens
+
+*Return:* The new amount of push force to use, if it is being modified. Return nothing if the original push force should be used. 
+
 ### TTTPlayerRagdolled(ply, ragdoll)
 Called after a player is ragdolled.\
 *Realm:* Server\

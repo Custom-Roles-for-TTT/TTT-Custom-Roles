@@ -880,6 +880,22 @@
             <li><em>ent</em> - The map entity doing the checking</li>
         </ul>
 
+        <h3><a id="tttplayerpushforceply-pusher-pushforce" href="#tttplayerpushforceply-pusher-pushforce">TTTPlayerPushForce(ply, pusher, pushforce)</a> <span data-text="Beta Only" class="betaonly betaicon tooltip">&nbsp;</span></h3>
+        <p>
+            Called before a player is being pushed, allowing for the push force to be modified.<br>
+            <em>Realm:</em> Server<br>
+            <em>Added in:</em> 2.5.12<br>
+            <em>Parameters:</em>
+        </p>
+        <ul>
+            <li><em>ply</em> - The player is being pushed</li>
+            <li><em>pusher</em> - The player doing the pushing</li>
+            <li><em>pushforce</em> - The amount of force being applied when the push happens</li>
+        </ul>
+        <p>
+            <em>Return:</em> The new amount of push force to use, if it is being modified. Return nothing if the original push force should be used.
+        </p>
+
         <h3><a id="tttplayerragdolledply-ragdoll" href="#tttplayerragdolledply-ragdoll">TTTPlayerRagdolled(ply, ragdoll)</a></h3>
         <p>
             Called after a player is ragdolled.<br>

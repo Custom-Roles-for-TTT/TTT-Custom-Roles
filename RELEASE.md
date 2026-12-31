@@ -12,6 +12,7 @@
 ### Developer
 - Added a `TTTPlayerEquipmentCost` hook and the corresponding `plymeta:GetEquipmentCost` method that calls it
   - Used to change how many credits a player must pay when buying from the equipment menu
+- Added a `TTTPlayerPushForce` hook to allow the push force of the crowbar to be modified per-player
 
 ## 2.5.11 (Beta)
 **Released: December 26th, 2026**
