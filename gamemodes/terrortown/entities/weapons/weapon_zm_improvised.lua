@@ -232,7 +232,11 @@ function SWEP:SecondaryAttack()
         local ply = tr.Entity
 
         if SERVER and (not ply:IsFrozen()) then
-            local pushvel = tr.Normal * GetConVar("ttt_crowbar_pushforce"):GetFloat()
+            local pushforce = GetConVar("ttt_crowbar_pushforce"):GetFloat()
+            local newpushforce = hook.Call("TTTPlayerPushForce", nil, ply, owner, pushforce)
+            if newpushforce then pushforce = newpushforce end
+
+            local pushvel = tr.Normal * pushforce
 
             -- limit the upward force to prevent launching
             pushvel.z = math.Clamp(pushvel.z, 50, 100)

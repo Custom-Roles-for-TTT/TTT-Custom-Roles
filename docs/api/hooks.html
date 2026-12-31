@@ -84,7 +84,7 @@
             <li><em>eq</em> - A table of the body's owned equipment IDs </li>
         </ul>
 
-        <h3><a id="tttblockhudammopickedupitemname-amount" href="#tttblockhudammopickedupitemname-amount"></a>TTTBlockHUDAmmoPickedUp(itemname, amount)</a></h3>
+        <h3><a id="tttblockhudammopickedupitemname-amount" href="#tttblockhudammopickedupitemname-amount">TTTBlockHUDAmmoPickedUp(itemname, amount)</a></h3>
         <p>
             Called when ammunition is being picked up by the local player, allowing addons to block the display.<br>
             <em>Realm:</em> Client<br>
@@ -99,7 +99,7 @@
             <em>Return:</em> <code>true</code> to block the display of this ammo's pickup HUD. Otherwise do not return anything.
         </p>
 
-        <h3><a id="tttblockhuddrawpickuphistory" href="#tttblockhuddrawpickuphistory"></a>TTTBlockHUDDrawPickupHistory()</a></h3>
+        <h3><a id="tttblockhuddrawpickuphistory" href="#tttblockhuddrawpickuphistory">TTTBlockHUDDrawPickupHistory()</a></h3>
         <p>
             Called when weapon pickup history is being displayed by the local player, allowing addons to block the display.<br>
             <em>Realm:</em> Client<br>
@@ -109,7 +109,7 @@
             <em>Return:</em> <code>true</code> to block the display of the weapon pickup history HUD. Otherwise do not return anything.
         </p>
 
-        <h3><a id="tttblockhuditempickedupitemname" href="#tttblockhuditempickedupitemname"></a>TTTBlockHUDItemPickedUp(itemname)</a></h3>
+        <h3><a id="tttblockhuditempickedupitemname" href="#tttblockhuditempickedupitemname">TTTBlockHUDItemPickedUp(itemname)</a></h3>
         <p>
             Called when an equipment item is being picked up by the local player, allowing addons to block the display.<br>
             <em>Realm:</em> Client<br>
@@ -123,7 +123,7 @@
             <em>Return:</em> <code>true</code> to block the display of this equipment item's pickup HUD. Otherwise do not return anything.
         </p>
 
-        <h3><a id="tttblockhudweaponpickedupwep" href="#tttblockhudweaponpickedupwep"></a>TTTBlockHUDWeaponPickedUp(wep)</a></h3>
+        <h3><a id="tttblockhudweaponpickedupwep" href="#tttblockhudweaponpickedupwep">TTTBlockHUDWeaponPickedUp(wep)</a></h3>
         <p>
             Called when a weapon is being picked up by the local player, allowing addons to block the display.<br>
             <em>Realm:</em> Client<br>
@@ -240,7 +240,7 @@
             <em>Return:</em> Whether to allow this player to have ownership of the weapon transferred to them. (Defaults to <code>true</code>)
         </p>
 
-        <h3><a id="tttcanusetraitorvoiceply" href="#tttcanusetraitorvoiceply"></a>TTTCanUseTraitorVoice(ply)</a></h3>
+        <h3><a id="tttcanusetraitorvoiceply" href="#tttcanusetraitorvoiceply">TTTCanUseTraitorVoice(ply)</a></h3>
         <p>
             Called when a player is attempting to use traitor chat, both speaking and listening. Used to change the default behavior.<br>
             <em>Realm:</em> Client and Server<br>
@@ -254,7 +254,7 @@
             <em>Return:</em> Whether to allow this player to use traitor voice chat. (Defaults to checking whether the player is on the traitor team)
         </p>
 
-        <h3><a id="tttchatplayernameply-team_chat" href="#tttchatplayernameply-team_chat"></a>TTTChatPlayerName(ply, team_chat)</a></h3>
+        <h3><a id="tttchatplayernameply-team_chat" href="#tttchatplayernameply-team_chat">TTTChatPlayerName(ply, team_chat)</a></h3>
         <p>
             Called when a player is using chat. Used to override the name shown.<br>
             <em>Realm:</em> Client<br>
@@ -841,6 +841,20 @@
             <li><em>amount</em> - The amount the player's credits changed by</li>
         </ul>
 
+        <h3><a id="tttplayerequipmentcostply" href="#tttplayerequipmentcostply">TTTPlayerEquipmentCost(ply)</a> <span data-text="Beta Only" class="betaonly betaicon tooltip">&nbsp;</span></h3>
+        <p>
+            Called to determine what the cost of a player's equipment purchases should be.<br>
+            <em>Realm:</em> Client and Server<br>
+            <em>Added in:</em> 2.5.12<br>
+            <em>Parameters:</em>
+        </p>
+        <ul>
+            <li><em>ply</em> - The player whose equipment cost is being retrieved</li>
+        </ul>
+        <p>
+            <em>Return:</em> The new number of credits to require for equipment purchases. Return nothing to use the default of <code>1</code>.
+        </p>
+
         <h3><a id="tttplayerhealthchangedply-oldhealth-newhealth" href="#tttplayerhealthchangedply-oldhealth-newhealth">TTTPlayerHealthChanged(ply, oldHealth, newHealth)</a></h3>
         <p>
             Called when a player's health changes.<br>
@@ -854,7 +868,7 @@
             <li><em>newHealth</em> - The player's new health</li>
         </ul>
 
-        <h3><a id="tttplayerpassestraitorcheckply-ent" href="#tttplayerpassestraitorcheckply-ent"></a>TTTPlayerPassesTraitorCheck(ply, ent)</a></h3>
+        <h3><a id="tttplayerpassestraitorcheckply-ent" href="#tttplayerpassestraitorcheckply-ent">TTTPlayerPassesTraitorCheck(ply, ent)</a></h3>
         <p>
             Called when a player undergoes a traitor check (e.g. a traitor tester).<br>
             <em>Realm:</em> Server<br>
@@ -865,6 +879,22 @@
             <li><em>ply</em> - The player is being checked</li>
             <li><em>ent</em> - The map entity doing the checking</li>
         </ul>
+
+        <h3><a id="tttplayerpushforceply-pusher-pushforce" href="#tttplayerpushforceply-pusher-pushforce">TTTPlayerPushForce(ply, pusher, pushforce)</a> <span data-text="Beta Only" class="betaonly betaicon tooltip">&nbsp;</span></h3>
+        <p>
+            Called before a player is being pushed, allowing for the push force to be modified.<br>
+            <em>Realm:</em> Server<br>
+            <em>Added in:</em> 2.5.12<br>
+            <em>Parameters:</em>
+        </p>
+        <ul>
+            <li><em>ply</em> - The player is being pushed</li>
+            <li><em>pusher</em> - The player doing the pushing</li>
+            <li><em>pushforce</em> - The amount of force being applied when the push happens</li>
+        </ul>
+        <p>
+            <em>Return:</em> The new amount of push force to use, if it is being modified. Return nothing if the original push force should be used.
+        </p>
 
         <h3><a id="tttplayerragdolledply-ragdoll" href="#tttplayerragdolledply-ragdoll">TTTPlayerRagdolled(ply, ragdoll)</a></h3>
         <p>
@@ -969,7 +999,7 @@
             <em>Return:</em> <code>true</code> if the default print messages should be skipped (Defaults to <code>false</code>).
         </p>
 
-        <h3><a id="tttquartermastercrateopenedply-tgt-item_id" href="#tttquartermastercrateopenedply-tgt-item_id"></a>TTTQuartermasterCrateOpened(ply, tgt, item_id)</a></h3>
+        <h3><a id="tttquartermastercrateopenedply-tgt-item_id" href="#tttquartermastercrateopenedply-tgt-item_id">TTTQuartermasterCrateOpened(ply, tgt, item_id)</a></h3>
         <p>
             Called when a player opens a crate from a Quartermaster.<br>
             <em>Realm:</em> Server<br>
@@ -1030,7 +1060,7 @@
             <li><em>client</em> - The local player</li>
         </ul>
 
-        <h3><a id="tttradioplayernamesender-target" href="#tttradioplayernamesender-target"></a>TTTRadioPlayerName(sender, target)</a></h3>
+        <h3><a id="tttradioplayernamesender-target" href="#tttradioplayernamesender-target">TTTRadioPlayerName(sender, target)</a></h3>
         <p>
             Called when a player is using the in-game quickchat radio. Used to override the name shown.<br>
             <em>Realm:</em> Client and Server<br>

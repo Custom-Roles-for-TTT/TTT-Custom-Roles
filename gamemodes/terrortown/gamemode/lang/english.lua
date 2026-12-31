@@ -82,8 +82,7 @@ L.equip_title = "Equipment"
 L.equip_tabtitle = "Order Equipment"
 
 L.equip_status = "Ordering status"
-L.equip_cost = "You have {num} credit(s) remaining."
-L.equip_help_cost = "Every piece of equipment you buy costs 1 credit."
+L.equip_cost = "You have {num} credit(s) remaining.\nEvery piece of equipment you buy costs {cost} credit{costplural}."
 
 L.equip_help_carry = "You can only buy things for which you have room."
 L.equip_carry = "You can carry this equipment."
@@ -216,6 +215,7 @@ L.search_dmg_other = "You cannot find a specific cause of this terrorist's death
 
 L.search_weapon = "It appears a {weapon} was used to kill them."
 L.search_ammo = "It appears a weapon using {ammo} was used to kill them."
+L.search_grenade = "It appears a grenade was used to kill them."
 L.search_head = "The fatal wound was a headshot. No time to scream."
 L.search_time = "They died roughly {time} before you conducted the search."
 L.search_dna = "Retrieve a sample of the killer's DNA with a DNA Scanner. The DNA sample will decay roughly {time} from now."
@@ -614,15 +614,15 @@ Teleport to a previously marked spot.
 Teleporting makes noise, and the
 number of uses is limited.]]
 
--- Ammo names, shown when picked up
+-- Ammo names, shown when picked up and in the body search dialog when ammo mode is enabled
 L.ammo_pistol = "9mm ammo"
-
 L.ammo_smg1 = "SMG ammo"
 L.ammo_buckshot = "Shotgun ammo"
 L.ammo_357 = "Rifle ammo"
 L.ammo_alyxgun = "Deagle ammo"
 L.ammo_ar2altfire = "Flare ammo"
 L.ammo_gravity = "Poltergeist ammo"
+L.ammo_airboatgun = "H.U.G.E. ammo"
 
 
 --- HUD interface text

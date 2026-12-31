@@ -38,8 +38,6 @@ SWEP.Secondary.Automatic     = true
 SWEP.Secondary.Ammo          = "none"
 SWEP.Secondary.Delay         = 1
 
-SWEP.IsGrenade = false
-
 SWEP.Kind                   = WEAPON_MELEE
 
 SWEP.NoSights                = true

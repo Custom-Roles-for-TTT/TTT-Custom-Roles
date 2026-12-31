@@ -1,5 +1,19 @@
 # Release Notes
 
+## 2.5.12 (Beta)
+**Released**
+
+### Changes
+- Changed body search ammo information to use a different icon per ammo type
+
+### Fixes
+- Fixed shop credits tooltip not showing the vanilla TTT message about everything costing 1 credit
+
+### Developer
+- Added a `TTTPlayerEquipmentCost` hook and the corresponding `plymeta:GetEquipmentCost` method that calls it
+  - Used to change how many credits a player must pay when buying from the equipment menu
+- Added a `TTTPlayerPushForce` hook to allow the push force of the crowbar to be modified per-player
+
 ## 2.5.11 (Beta)
 **Released: December 26th, 2026**
 
